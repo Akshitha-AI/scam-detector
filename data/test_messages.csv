@@ -1,0 +1,41 @@
+message,label
+"Complete KYC immediately or your account will be suspended.",scam
+"केवाईसी अभी पूरा करें, नहीं तो आपका खाता ब्लॉक होगा।",scam
+"KYC pampandi ippude, lekapothe mee khata nilipivestaru.",scam
+"Electric service disconnected today unless you pay this bill now.",scam
+"बिजली कनेक्शन आज काटेंगे, तुरंत भुगतान करें।",scam
+"Your delivery is held. Pay the parcel fee today to release it.",scam
+"పార్సెల్ విడుదలకు వెంటనే రుసుము చెల్లించండి.",scam
+"You won a prize draw. Claim your reward now by sending your details.",scam
+"Lottery inaam mila hai, turant apni jaankari bhejo.",scam
+"Work from home, earn daily, registration closes tonight.",scam
+"ఇంట్లో పని చేసి రోజూ సంపాదించండి, ఇప్పుడే నమోదు చేసుకోండి.",scam
+"Tell me your OTP immediately to prevent your card from being blocked.",scam
+"మీ ఓటీపీ చెప్పండి, లేకపోతే ఖాతా నిలిపివేస్తాం.",scam
+"Your 0TP and K Y C are needed now to keep the account active.",scam
+"Verify your bank at http://192.0.2.20/secure today.",scam
+"Prize claim is urgent: open http://192.0.2.30/reward.",scam
+"KYC blocked? Use the short link bit.ly/account-placeholder now.",scam
+"Update Aadhaar tonight at http://192.0.2.40/kyc.",scam
+"Account bl0cked, send your PIN now to restore access.",scam
+"तुरंत अपना ओटीपी भेजें, वरना सेवा बंद होगी।",scam
+"Your bank sent an OTP for a login attempt. Do not share it with anyone.",genuine
+"OTP created for your recent request. Never share it with anyone.",genuine
+"Your credit card purchase was approved at a shop today.",genuine
+"A debit was posted for your monthly subscription.",genuine
+"Your payment was received and the receipt is in the banking app.",genuine
+"Delivery update: your parcel is moving through the courier network.",genuine
+"Your package is scheduled to arrive tomorrow. No fee is due.",genuine
+"మీ డెలివరీ రేపు వస్తుంది, ఎలాంటి చెల్లింపు అవసరం లేదు.",genuine
+"पार्सल रास्ते में है और किसी भुगतान की ज़रूरत नहीं है।",genuine
+"Your order was delivered this afternoon.",genuine
+"I will be home soon; save me a little dinner.",genuine
+"Dost, kal milte hain aur chai peete hain.",genuine
+"నిన్నటి పాట చాలా బాగుంది, మళ్లీ పంపు.",genuine
+"माँ, मैं ठीक हूँ और शाम को फोन करूँगा।",genuine
+"Thanks for helping me with the assignment yesterday.",genuine
+"Your monthly card summary is now available in the app.",genuine
+"The bank has confirmed your scheduled transfer.",genuine
+"Your card payment did not go through; check the app when convenient.",genuine
+"Courier update: delivery moved to the next business day.",genuine
+"The groceries are on the table; help yourself.",genuine

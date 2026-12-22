@@ -1,0 +1,65 @@
+message,label
+"Urgent: update your KYC today or your bank account will be blocked.",scam
+"Send your Aadhaar details now to avoid KYC suspension.",scam
+"K Y C verification is pending; submit your PAN card immediately.",scam
+"आज ही केवाईसी अपडेट करें, नहीं तो खाता बंद हो जाएगा।",scam
+"Turant apna KYC aur aadhaar detail bhejo warna khata band hoga.",scam
+"Your bank account is blocked. Act now to restore access.",scam
+"Account suspended tonight; verify your details immediately.",scam
+"खाता ब्लॉक है, तुरंत जानकारी भेजें।",scam
+"Mee khata bl0cked ani chupistondi, ippude details pampandi.",scam
+"Pay your electricity bill now or service disconnected tonight.",scam
+"बिजली काट दी जाएगी, अभी भुगतान करें।",scam
+"విద్యుత్ కనెక్షన్ ఇప్పుడే నిలిపివేస్తాం, వెంటనే బిల్లు చెల్లించండి.",scam
+"Parcel delivery failed; pay a small redelivery fee today.",scam
+"Your parcel is waiting. Pay the delivery fee now using this link: bit.ly/parcel-placeholder",scam
+"పార్సెల్ కోసం అదనపు రుసుము ఇప్పుడే చెల్లించండి, లేదంటే డెలివరీ రద్దు.",scam
+"Congratulations, you are a lottery winner. Claim your prize immediately.",scam
+"आज लॉटरी में इनाम जीता है, अभी दावा करने के लिए जानकारी भेजें।",scam
+"మీరు బహుమతి గెలిచారు, వెంటనే వివరాలు పంపండి.",scam
+"Work from home and earn daily. Pay a joining fee today.",scam
+"Ghar baithe kaam karo aur roj paisa kamao; registration fee abhi bhejo.",scam
+"ఇంటి నుంచే పని చేసి రోజువారీ ఆదాయం పొందండి, ముందుగా ఫీజు చెల్లించండి.",scam
+"Share your OTP now to stop an account block.",scam
+"Your 0TP is needed immediately; send it to keep your card active.",scam
+"ओटीपी अभी भेजें, वरना सेवा बंद हो जाएगी।",scam
+"ఓటీపీ వెంటనే పంపండి, లేకపోతే ఖాతా బ్లాక్ అవుతుంది.",scam
+"Urgent account check: open http://192.0.2.1/verify now.",scam
+"Claim your reward today at http://192.0.2.55/prize.",scam
+"Verify KYC immediately at the short link bit.ly/kyc-placeholder.",scam
+"Your account will be blocked tonight; visit http://192.0.2.99/login.",scam
+"K Y C update now or your account gets bl0cked.",scam
+"Your 0TP request is urgent; send the code now.",scam
+"Aadhaar KYC is pending; verify today at http://192.0.2.10/check.",scam
+"Your bank OTP is ready. Do not share it with anyone.",genuine
+"Bank alert: an OTP was created for your sign-in. Never share it with anyone.",genuine
+"Your debit card purchase was approved. Thank you for using your card.",genuine
+"A credit was added to your balance today.",genuine
+"Your card payment was declined. Please check your banking app.",genuine
+"A debit transaction was recorded for your recent purchase.",genuine
+"Delivery update: your parcel is on its way and no action is needed.",genuine
+"Your package is out for delivery today. No payment is due.",genuine
+"The courier could not reach the building; delivery will be tried again tomorrow.",genuine
+"మీ పార్సెల్ పంపిణీకి బయలుదేరింది, చెల్లింపు అవసరం లేదు.",genuine
+"పార్సెల్ రేపు వస్తుంది, ఇంట్లో ఎవరైనా ఉండండి.",genuine
+"Your order has been delivered to the usual safe place.",genuine
+"नमस्ते, आज शाम घर पर मिलते हैं।",genuine
+"Amma, nenu intiki vastunnanu. Tarvata matladta.",genuine
+"The tea was lovely; thanks for making some for me.",genuine
+"I will call you after work. Please rest until then.",genuine
+"శుభోదయం, ఈరోజు ఎలా ఉన్నావు?",genuine
+"कल की किताब वापस कर दूँगा, धन्यवाद।",genuine
+"Can you bring the notes when we meet this afternoon?",genuine
+"I reached home safely. See you tomorrow.",genuine
+"Your monthly statement is available in the bank app.",genuine
+"A scheduled payment was completed successfully.",genuine
+"Your card renewal is complete; the existing card remains active.",genuine
+"Your bank OTP is valid for a short time. Do not share it with anyone.",genuine
+"The delivery window has changed to tomorrow morning.",genuine
+"Your grocery order is packed and will arrive soon.",genuine
+"తెల్లవారుజామున బయలుదేరుదాం, నేను సిద్ధంగా ఉంటాను.",genuine
+"आज मौसम अच्छा है, टहलने चलें?",genuine
+"We have enough food for dinner; no need to buy anything.",genuine
+"Thanks for checking in. I am doing well today.",genuine
+"Your refund was processed to the original payment method.",genuine
+"The bank app shows your recent card purchase in the activity list.",genuine

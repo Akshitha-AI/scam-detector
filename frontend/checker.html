@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Check a message for common scam warning signs.">
+    <meta name="theme-color" content="#f5f6fa">
+    <title>Check a message — ClearSignal</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="ClearSignal home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 3.5 27 8v7.2c0 6.3-4.4 11.6-11 13.3C10.4 26.8 6 21.5 6 15.2V8l10-4.5Z" fill="currentColor"/>
+            <path d="m11.5 15.8 3 3 6.5-6.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>clear<span class="brand-light">signal</span></span>
+      </a>
+      <nav class="header-nav" aria-label="Main navigation">
+        <a class="nav-home" href="/">Home</a>
+        <a href="/how-it-works.html">How it works</a>
+        <a href="/safety-tips.html">Safety tips</a>
+        <a href="/about.html">About</a>
+      </nav>
+      <details class="mobile-menu">
+        <summary aria-label="Open page navigation"><span></span><span></span><span></span></summary>
+        <nav aria-label="Page navigation">
+          <a href="/">Home</a>
+          <a href="/checker.html" aria-current="page">Check a message</a>
+          <a href="/how-it-works.html">How it works</a>
+          <a href="/safety-tips.html">Safety tips</a>
+          <a href="/about.html">About</a>
+        </nav>
+      </details>
+      <a class="header-cta" href="/checker.html" aria-current="page">Check a message <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main>
+      <section class="page-intro" aria-labelledby="page-title">
+        <p class="eyebrow eyebrow-dark">Your message, checked</p>
+        <h1 id="page-title">What did you receive?</h1>
+        <p>Paste a message below to look for common warning signs. Don’t include private information.</p>
+      </section>
+
+      <section class="checker-section checker-page" id="checker" aria-label="Message checker">
+        <div class="checker-grid">
+          <form class="message-card" id="message-form">
+            <label class="field-label" for="message-input">Paste the message here</label>
+            <textarea
+              id="message-input"
+              name="message"
+              maxlength="5000"
+              placeholder="Paste a text, email, or chat message you’re unsure about…"
+              required
+            ></textarea>
+            <div class="input-meta">
+              <span class="input-hint"><span aria-hidden="true">ⓘ</span> Don’t include private information</span>
+              <span id="char-count">0 / 5000</span>
+            </div>
+            <div class="form-actions">
+              <button class="button button-primary" id="analyze-button" type="submit">
+                <span class="button-label">Check this message</span>
+                <span class="button-arrow" aria-hidden="true">→</span>
+              </button>
+              <button class="button button-quiet" id="clear-button" type="button">Clear</button>
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden></p>
+          </form>
+
+          <section class="result-card" aria-labelledby="result-title" aria-live="polite">
+            <div class="result-topline">
+              <span class="result-label">YOUR CHECK</span>
+              <span class="result-status status-idle" id="result-status"><span></span> Waiting for a message</span>
+            </div>
+            <div class="result-main">
+              <div class="score-wrap">
+                <div class="score-ring" id="score-ring">
+                  <span class="score-value" id="score-value">—</span>
+                  <span class="score-caption">out of 100</span>
+                </div>
+              </div>
+              <div class="result-copy">
+                <h3 id="result-title">Your result will appear here</h3>
+                <p id="result-description">Paste a message to see whether it contains common warning signs.</p>
+              </div>
+            </div>
+            <div class="risk-meter" aria-hidden="true">
+              <div class="risk-meter-fill" id="risk-meter-fill"></div>
+            </div>
+            <div class="meter-labels"><span>Fewer signs</span><span>More signs</span></div>
+            <div class="reason-area">
+              <h4 id="reason-heading">What we look for</h4>
+              <ul class="reason-list" id="reason-list">
+                <li class="reason-placeholder"><span>01</span> Pressure to act quickly</li>
+                <li class="reason-placeholder"><span>02</span> Requests for secrets or money</li>
+                <li class="reason-placeholder"><span>03</span> Suspicious links</li>
+              </ul>
+            </div>
+            <p class="result-disclaimer">This tool can miss scams or flag genuine messages. When in doubt, verify through an official channel.</p>
+          </section>
+        </div>
+
+        <div class="examples-row">
+          <span class="examples-label">TRY AN EXAMPLE</span>
+          <button type="button" class="example-chip" data-example="Urgent: update your KYC today or your bank account will be blocked.">Bank warning <span aria-hidden="true">↗</span></button>
+          <button type="button" class="example-chip" data-example="Your bank OTP is ready. Do not share it with anyone.">OTP reminder <span aria-hidden="true">↗</span></button>
+          <button type="button" class="example-chip" data-example="Your parcel is on its way. No payment is due.">Delivery update <span aria-hidden="true">↗</span></button>
+        </div>
+
+        <p class="checker-help">Not sure what the score means? <a href="/how-it-works.html">Read how the checker works <span aria-hidden="true">→</span></a></p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <a class="brand footer-brand" href="/" aria-label="ClearSignal home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 3.5 27 8v7.2c0 6.3-4.4 11.6-11 13.3C10.4 26.8 6 21.5 6 15.2V8l10-4.5Z" fill="currentColor"/>
+            <path d="m11.5 15.8 3 3 6.5-6.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span>clear<span class="brand-light">signal</span></span>
+      </a>
+      <p>Take a breath. Check the signs. Choose what to do next.</p>
+      <span class="footer-note">An educational tool · Not a security guarantee</span>
+    </footer>
+  </body>
+</html>
