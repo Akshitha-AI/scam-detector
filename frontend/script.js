@@ -12,6 +12,7 @@ const scoreRing = document.querySelector("#score-ring");
 const meterFill = document.querySelector("#risk-meter-fill");
 const reasonHeading = document.querySelector("#reason-heading");
 const reasonList = document.querySelector("#reason-list");
+let activeRequest;
 
 function resetResult() {
   resultStatus.className = "result-status status-idle";
@@ -50,6 +51,7 @@ function updateCharacterCount() {
 
 function setLoading(isLoading) {
   analyzeButton.disabled = isLoading;
+  form.setAttribute("aria-busy", String(isLoading));
   analyzeButton.classList.toggle("is-loading", isLoading);
   analyzeButton.querySelector(".button-label").textContent = isLoading
     ? "Checking message…"
@@ -67,8 +69,10 @@ function clearError() {
 }
 
 function showResult(result) {
-  const score = Math.max(0, Math.min(100, Number(result.score)));
-  const reasons = Array.isArray(result.reasons) ? result.reasons : [];
+  const score = Math.round(Math.max(0, Math.min(100, Number(result.score))));
+  const reasons = Array.isArray(result.reasons)
+    ? result.reasons.filter((reason) => typeof reason === "string")
+    : [];
   const isHighRisk = score >= 60;
   const isCaution = score >= 30 && score < 60;
   const tone = isHighRisk ? "risk-high" : isCaution ? "risk-caution" : "risk-low";
@@ -84,7 +88,7 @@ function showResult(result) {
           : "Few warning signs found",
     ),
   );
-  resultTitle.textContent = result.level;
+  resultTitle.textContent = result.level || "Check complete";
   resultDescription.textContent = isHighRisk
     ? "This message has several signs commonly associated with scams. Don’t click or share sensitive information."
     : isCaution
@@ -129,26 +133,42 @@ async function analyzeMessage(event) {
     return;
   }
 
+  activeRequest?.abort();
+  const request = new AbortController();
+  activeRequest = request;
   setLoading(true);
   try {
     const response = await fetch("/api/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ message }),
+      signal: request.signal,
     });
-    const payload = await response.json();
+    let payload;
+    try {
+      payload = await response.json();
+    } catch {
+      throw new Error("The detector returned an unreadable response. Please try again.");
+    }
     if (!response.ok) {
-      throw new Error(payload.error || "The message could not be checked.");
+      throw new Error(payload?.error || "The message could not be checked.");
+    }
+    if (!payload || typeof payload.score !== "number" || !Number.isFinite(payload.score)) {
+      throw new Error("The detector returned an incomplete result. Please try again.");
     }
     showResult(payload);
   } catch (error) {
+    if (error.name === "AbortError") return;
     showError(
       error instanceof TypeError
         ? "Could not reach the detector. Make sure the local website server is running."
-        : error.message,
+        : error.message || "Something went wrong while checking the message. Please try again.",
     );
   } finally {
-    setLoading(false);
+    if (activeRequest === request) {
+      activeRequest = undefined;
+      setLoading(false);
+    }
   }
 }
 
@@ -157,6 +177,9 @@ if (form) {
   messageInput.addEventListener("input", updateCharacterCount);
 
   clearButton.addEventListener("click", () => {
+    activeRequest?.abort();
+    activeRequest = undefined;
+    setLoading(false);
     form.reset();
     updateCharacterCount();
     clearError();
