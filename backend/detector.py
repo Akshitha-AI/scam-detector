@@ -67,6 +67,9 @@ RULES = [
 
 
 def normalize(message):
+    if not isinstance(message, str):
+        raise TypeError("message must be a string")
+
     text = re.sub(r"\s+", " ", message.lower()).strip()
     text = re.sub(r"(?<![a-z0-9])(?:[a-z]\s+){1,}[a-z](?![a-z0-9])", lambda match: re.sub(r"\s+", "", match.group()), text)
 

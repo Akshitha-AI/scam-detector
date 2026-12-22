@@ -4,6 +4,10 @@ from backend.detector import check
 
 
 class DetectorNormalizationTests(unittest.TestCase):
+    def test_rejects_non_string_messages(self):
+        with self.assertRaisesRegex(TypeError, "message must be a string"):
+            check(None)
+
     def test_joins_spaced_letters(self):
         result = check("K Y C update required now")
         self.assertGreaterEqual(result["score"], 30)
