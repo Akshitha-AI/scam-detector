@@ -4,6 +4,8 @@ const charCount = document.querySelector("#char-count");
 const analyzeButton = document.querySelector("#analyze-button");
 const clearButton = document.querySelector("#clear-button");
 const formError = document.querySelector("#form-error");
+const cameraInput = document.querySelector("#camera-input");
+const cameraStatus = document.querySelector("#camera-status");
 const resultStatus = document.querySelector("#result-status");
 const resultTitle = document.querySelector("#result-title");
 const resultDescription = document.querySelector("#result-description");
@@ -13,6 +15,41 @@ const meterFill = document.querySelector("#risk-meter-fill");
 const reasonHeading = document.querySelector("#reason-heading");
 const reasonList = document.querySelector("#reason-list");
 let activeRequest;
+let ocrLibrary;
+
+async function readPhoto(file) {
+  cameraStatus.textContent = "Loading text reader…";
+  if (!ocrLibrary) {
+    ocrLibrary = new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+      script.onload = () => resolve(window.Tesseract);
+      script.onerror = () => reject(new Error("Could not load the photo text reader. Check your internet connection and try again."));
+      document.head.append(script);
+    });
+  }
+
+  try {
+    const Tesseract = await ocrLibrary;
+    cameraStatus.textContent = "Reading photo… this can take a moment.";
+    const result = await Tesseract.recognize(file, "eng");
+    const text = result.data.text.trim();
+    if (!text) {
+      cameraStatus.textContent = "No text found. Try a clearer, well-lit photo.";
+      return;
+    }
+    messageInput.value = text.slice(0, 5000);
+    updateCharacterCount();
+    clearError();
+    resetResult();
+    cameraStatus.textContent = text.length > 5000
+      ? "Text added (limited to 5000 characters). Review it, then check the message."
+      : "Text added. Review it, then check the message.";
+    messageInput.focus();
+  } catch (error) {
+    cameraStatus.textContent = error.message || "Could not read that photo. Try another one.";
+  }
+}
 
 function resetResult() {
   resultStatus.className = "result-status status-idle";
@@ -175,6 +212,11 @@ async function analyzeMessage(event) {
 if (form) {
   form.addEventListener("submit", analyzeMessage);
   messageInput.addEventListener("input", updateCharacterCount);
+  cameraInput.addEventListener("change", () => {
+    const [file] = cameraInput.files || [];
+    if (file) void readPhoto(file);
+    cameraInput.value = "";
+  });
 
   clearButton.addEventListener("click", () => {
     activeRequest?.abort();

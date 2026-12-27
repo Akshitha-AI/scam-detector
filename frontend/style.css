@@ -542,6 +542,32 @@ h3 {
   margin-top: 20px;
 }
 
+.camera-actions {
+  flex-wrap: wrap;
+  margin-top: 10px;
+  margin-bottom: 4px;
+}
+
+.camera-button {
+  min-height: 36px;
+  padding: 0 12px;
+}
+
+.camera-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.camera-input:focus-visible + .input-hint {
+  outline: 2px solid #65ae92;
+  outline-offset: 3px;
+}
+
 .button {
   display: inline-flex;
   align-items: center;

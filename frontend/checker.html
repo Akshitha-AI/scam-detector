@@ -58,6 +58,11 @@
               placeholder="Paste a text, email, or chat message you’re unsure about…"
               required
             ></textarea>
+            <div class="form-actions camera-actions">
+              <label class="button button-quiet camera-button" for="camera-input">📷 Scan a message</label>
+              <input id="camera-input" class="camera-input" type="file" accept="image/*" capture="environment" aria-describedby="camera-status">
+              <span id="camera-status" class="input-hint" role="status">Take a photo of a message to read its text.</span>
+            </div>
             <div class="input-meta">
               <span class="input-hint"><span aria-hidden="true">ⓘ</span> Don’t include private information</span>
               <span id="char-count">0 / 5000</span>
