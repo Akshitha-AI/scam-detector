@@ -1,122 +1,144 @@
 import re
+from dataclasses import dataclass
+from typing import Iterable
 
-# (pattern to look for, points, reason)
-RULES = [
-    (
-        r"\b(urgent|immediately|today|tonight|now|turant|abhi|ippude|ventane)\b|"
-        r"तुरंत|अभी|ఇప్పుడే|వెంటనే",
-        20,
-        "Pressures you to act fast",
+
+@dataclass(frozen=True)
+class Rule:
+    name: str
+    pattern: str
+    points: int
+    description: str
+
+
+RULES: tuple[Rule, ...] = (
+    Rule(
+        "urgency",
+        r"\b(urgent|immediately|today|tonight|now|asap|deadline|"
+        r"turant|abhi|immediately|atonce)\b|तुरंत|अभी|ఇప్పుడే",
+        18,
+        "Creates pressure to act immediately",
     ),
-    (
-        r"\b(blocked|suspended|disconnected|band|rok diya|band ho jayega|"
-        r"kat jayega|kat denge|nilipivestaru)\b|"
-        r"ब्लॉक|बंद|कटेगा|काट देंगे|నిలిపి|బ్లాక్|కట్ చేస్తాం|తొలగిస్తాం",
-        25,
-        "Threatens to cut off a service",
+    Rule(
+        "threat",
+        r"\b(blocked|suspended|terminated|locked|disconnected|"
+        r"arrest|police|legal action|account closed)\b|"
+        r"ब्लॉक|बंद|काट देंगे|నిలిపి|తొలగిస్తాం",
+        28,
+        "Uses a threat or account cutoff",
     ),
-    (
-        r"\b(kyc|pan card|aadhaar|aadhar|khata|bijli|bijlee|vidyut)\b|"
-        r"के\s*वाई\s*सी|केवाईसी|आधार|पैन कार्ड|खाता|बिजली|వైకే?సీ|కేవైసీ|"
-        r"ఆధార్|పాన్|ఖాతా|విద్యుత్|కరెంట్",
-        20,
-        "Asks about identity documents",
+    Rule(
+        "identity",
+        r"\b(kyc|aadhaar|aadhar|pan card|otp|pin|cvv|password)\b|"
+        r"आधार|पैन|కేవైసీ|ఆధార్",
+        24,
+        "Requests identity or account details",
     ),
-    (
-        r"\b(parcel|delivery|courier)\b.{0,35}\b(fee|charge|payment)\b|"
-        r"\b(fee|charge|payment)\b.{0,35}\b(parcel|delivery|courier)\b|"
-        r"\b(parcel|parsel)\b.{0,35}\b(shulk|shulka|rusumu|fees?)\b|"
-        r"\b(shulk|shulka|rusumu|fees?)\b.{0,35}\b(parcel|parsel)\b|"
-        r"पार्सल.{0,25}(शुल्क|फीस)|"
-        r"(शुल्क|फीस).{0,25}पार्सल|"
-        r"పార్సెల్.{0,25}(రుసుము|ఫీజు)|(రుసుము|ఫీజు).{0,25}పార్సెల్",
+    Rule(
+        "secrets",
+        r"\b(share|send|tell|provide|enter|submit)\b.{0,40}"
+        r"\b(otp|pin|cvv|password|passcode)\b|"
+        r"\b(otp|pin|cvv|password|passcode)\b.{0,40}"
+        r"\b(share|send|tell|needed|required)\b",
+        46,
+        "Requests a secret code or password",
+    ),
+    Rule(
+        "prize",
+        r"\b(lottery|prize|winner|won|reward|cashback|bonus|inheritance)\b|"
+        r"लॉटरी|इनाम|पुरस्कार|బహుమతి",
+        26,
+        "Promises unexpected money or a prize",
+    ),
+    Rule(
+        "payment",
+        r"\b(parcel|delivery|courier|customs|tax|fee|charges?|deposit|processing)\b"
+        r".{0,45}\b(pay|payment|transfer|deposit|fee|charge|refund)\b|"
+        r"\b(pay|payment|transfer|deposit)\b.{0,45}"
+        r"\b(parcel|delivery|courier|customs|tax|fee)\b",
         30,
-        "Requests a delivery fee",
+        "Asks for a payment or advance fee",
     ),
-    (
-        r"\b(share|send|tell|provide|enter|submit|bhejo|bheje|batao|"
-        r"pampu|pampandi|cheppu)\b.{0,35}\b(otp|pin|cvv|password|"
-        r"aadhaar|aadhar|kyc|details|vivaralu)\b|"
-        r"\b(otp|pin|cvv|password)\b.{0,35}\b(needed|required|request|"
-        r"share|send|tell|bhejo|bheje|pampu|pampandi)\b|"
-        r"ओटीपी.{0,20}(भेजें|बताएं)|भेजें.{0,20}ओटीपी|"
-        r"ఓటీపీ.{0,20}(పంపండి|చెప్పండి)|(పంపండి|చెప్పండి).{0,20}ఓటీపీ",
-        50,
-        "Asks for a secret code",
-    ),
-    (
-        r"\b(lottery|prize|winner|cashback|reward|inaam|inaam|"
-        r"puraskaram|bahumati)\b|लॉटरी|इनाम|पुरस्कार|బహుమతి|లాటరీ|బహుమానం",
+    Rule(
+        "job",
+        r"\b(work from home|easy job|daily earning|earn (quickly|daily)|"
+        r"part.?time|telegram job|commission task)\b",
         25,
-        "Promises money or a prize",
+        "Offers unusually easy income",
     ),
-    (
-        r"\b(work from home|part[- ]time job|earn daily|ghar baithe "
-        r"kaam|rojgar|intlo pani|rojuki sampadinchandi)\b|"
-        r"घर बैठे काम|रोज़गार|ఇంటి నుంచే పని|రోజువారీ ఆదాయం",
-        30,
-        "Offers easy job income",
-    ),
-    (
+    Rule(
+        "link",
         r"https?://|www\.|\b(?:bit\.ly|tinyurl\.com|t\.co|cutt\.ly)/|"
         r"\b(?:\d{1,3}\.){3}\d{1,3}\b",
-        20,
-        "Contains a link",
+        18,
+        "Includes a link or web address",
     ),
-]
+)
 
 
-def normalize(message):
-    if not isinstance(message, str):
-        raise TypeError("message must be a string")
+def normalize(text: str) -> str:
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
 
-    text = re.sub(r"\s+", " ", message.lower()).strip()
-    text = re.sub(r"(?<![a-z0-9])(?:[a-z]\s+){1,}[a-z](?![a-z0-9])", lambda match: re.sub(r"\s+", "", match.group()), text)
-
-    swaps = str.maketrans({"0": "o", "1": "i", "3": "e", "4": "a", "5": "s"})
-
-    def fix_digit_swaps(match):
-        word = match.group()
-        if re.search(r"[a-z]", word) and re.search(r"\d", word):
-            return word.translate(swaps)
-        return word
-
-    text = re.sub(r"(?<!\w)[a-z0-9]+(?!\w)", fix_digit_swaps, text)
-    return re.sub(r"\s+", " ", text).strip()
+    normalized = re.sub(r"\s+", " ", text).strip().lower()
+    normalized = re.sub(
+        r"\b(?:[a-z]\s+){2,}[a-z]\b",
+        lambda match: re.sub(r"\s+", "", match.group()),
+        normalized,
+    )
+    return normalized.translate(str.maketrans({"0": "o", "1": "i", "3": "e", "4": "a", "5": "s"}))
 
 
-def check(message):
-    text = normalize(message)
-    # "Do not share your OTP" is a warning, not a request
-    text = re.sub(r"\b(do not|don't|never)\s+(share|send|tell)\b", "", text)
+def neutralize_safe_language(text: str) -> str:
     text = re.sub(
-        r"\bno\s+(?:delivery\s+)?(?:fee|charge|payment)\s+(?:is\s+)?"
-        r"(?:due|required|needed)\b",
+        r"\b(?:do not|don't|never|not|no|won't)\s+"
+        r"(?:share|send|tell|provide|enter|submit)\s+(?:your\s+)?"
+        r"(?:otp|pin|cvv|password|passcode)\b",
         "",
         text,
     )
+    text = re.sub(
+        r"\bno\s+(?:delivery\s+)?(?:fee|charge|payment)\s+(?:is\s+)?(?:due|required|needed)\b",
+        "",
+        text,
+    )
+    return text
 
+
+def analyze(text: str) -> dict:
+    if not isinstance(text, str):
+        raise TypeError("text must be a string")
+
+    clean = neutralize_safe_language(normalize(text))
+    matched: list[dict] = []
     score = 0
-    reasons = []
-    for pattern, points, reason in RULES:
-        if re.search(pattern, text):
-            score += points
-            reasons.append(reason)
+
+    for rule in RULES:
+        if re.search(rule.pattern, clean, flags=re.IGNORECASE):
+            matched.append(
+                {
+                    "name": rule.name,
+                    "description": rule.description,
+                    "points": rule.points,
+                }
+            )
+            score += rule.points
 
     score = min(score, 100)
-
-    if score >= 60:
+    if score >= 70:
         level = "High risk"
-    elif score >= 30:
+        label = "Strong warning signs"
+    elif score >= 35:
         level = "Be careful"
+        label = "Some warning signs"
     else:
-        level = "Few or no warning signs"
+        level = "Low risk"
+        label = "Few warning signs"
 
-    return {"score": score, "level": level, "reasons": reasons}
-
-
-if __name__ == "__main__":
-    result = check(input("Paste a message: "))
-    print(f"{result['level']} (score {result['score']}/100)")
-    for reason in result["reasons"]:
-        print("-", reason)
+    return {
+        "score": score,
+        "level": level,
+        "label": label,
+        "matches": matched,
+        "reasons": [item["description"] for item in matched],
+    }

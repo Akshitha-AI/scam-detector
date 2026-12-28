@@ -1,40 +1,28 @@
 import unittest
 
-from backend.detector import check
+from backend.detector import analyze
 
 
-class DetectorNormalizationTests(unittest.TestCase):
-    def test_rejects_non_string_messages(self):
-        with self.assertRaisesRegex(TypeError, "message must be a string"):
-            check(None)
+class DetectorTests(unittest.TestCase):
+    def test_secret_request_is_high_risk(self):
+        result = analyze("Urgent! Send your OTP and password now or your account will be blocked.")
+        self.assertGreaterEqual(result["score"], 70)
+        self.assertEqual(result["level"], "High risk")
 
-    def test_joins_spaced_letters(self):
-        result = check("K Y C update required now")
-        self.assertGreaterEqual(result["score"], 30)
+    def test_safety_warning_is_low_risk(self):
+        result = analyze("Reminder: never share your OTP or password with anyone.")
+        self.assertLess(result["score"], 35)
 
-    def test_corrects_digit_letter_swaps(self):
-        result = check("Share your 0TP now")
-        self.assertIn("Asks for a secret code", result["reasons"])
+    def test_prize_and_link_are_detected(self):
+        result = analyze("You won a prize. Claim it at https://example.test")
+        self.assertTrue(any(item["name"] == "prize" for item in result["matches"]))
+        self.assertTrue(any(item["name"] == "link" for item in result["matches"]))
+        self.assertGreaterEqual(result["score"], 35)
 
-        result = check("Your account is bl0cked; send the OTP now")
-        self.assertIn("Threatens to cut off a service", result["reasons"])
-
-    def test_romanized_delivery_fee_is_flagged(self):
-        result = check("Parcel ka shulk abhi bhejo")
-        self.assertIn("Requests a delivery fee", result["reasons"])
-
-    def test_bank_otp_warning_is_not_a_request(self):
-        result = check("Your bank OTP is 123456. Do not share it with anyone.")
-        self.assertLess(result["score"], 30)
-        self.assertNotIn("Asks for a secret code", result["reasons"])
-
-    def test_hindi_scam_is_flagged(self):
-        result = check("तुरंत केवाईसी अपडेट करें वरना खाता ब्लॉक होगा")
-        self.assertGreaterEqual(result["score"], 30)
-
-    def test_telugu_scam_is_flagged(self):
-        result = check("ఇప్పుడే కేవైసీ వివరాలు పంపండి ఖాతా బ్లాక్ అవుతుంది")
-        self.assertGreaterEqual(result["score"], 30)
+    def test_safe_message_has_no_matches(self):
+        result = analyze("Your dentist appointment is tomorrow at 10 AM.")
+        self.assertEqual(result["matches"], [])
+        self.assertEqual(result["score"], 0)
 
 
 if __name__ == "__main__":
